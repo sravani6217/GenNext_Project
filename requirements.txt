@@ -1,0 +1,8 @@
+
+Flask
+Flask-SQLAlchemy
+Werkzeug
+python-dotenv
+PyPDF2
+python-docx
+boto3

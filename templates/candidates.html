@@ -1,0 +1,126 @@
+
+{% extends "base.html" %}
+
+{% block title %}Candidates | GenNext{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+    <div>
+        <h2>Candidate Management</h2>
+        <p class="text-muted">Review and filter uploaded resumes.</p>
+    </div>
+
+    <a href="{{ url_for('upload_resume') }}" class="btn btn-primary">
+        + Upload Resume
+    </a>
+</div>
+
+<div class="card p-4 mb-4">
+
+    <form method="GET" action="{{ url_for('candidates') }}" class="row g-3">
+
+        <div class="col-md-6">
+            <label class="form-label">Search Candidate</label>
+            <input type="text" name="search"
+                   class="form-control"
+                   placeholder="Enter candidate name"
+                   value="{{ search }}">
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Minimum Matching Score (%)</label>
+            <input type="number" name="score"
+                   class="form-control"
+                   min="0" max="100"
+                   value="{{ minimum_score }}">
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+            <button class="btn btn-primary w-100" type="submit">
+                Filter
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+
+<div class="card p-3">
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Candidate</th>
+                    <th>Email</th>
+                    <th>Required Skills</th>
+                    <th>Matched Skills</th>
+                    <th>Score</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for candidate in candidates %}
+
+                <tr>
+                    <td>{{ candidate.id }}</td>
+
+                    <td>
+                        <strong>{{ candidate.name }}</strong>
+                    </td>
+
+                    <td>{{ candidate.email or 'Not provided' }}</td>
+
+                    <td>{{ candidate.skills }}</td>
+
+                    <td>
+                        {{ candidate.matched_skills or '[]' }}
+                    </td>
+
+                    <td>
+                        {% if candidate.score >= 70 %}
+                            <span class="badge bg-success">
+                                {{ candidate.score }}%
+                            </span>
+                        {% elif candidate.score >= 40 %}
+                            <span class="badge bg-warning text-dark">
+                                {{ candidate.score }}%
+                            </span>
+                        {% else %}
+                            <span class="badge bg-danger">
+                                {{ candidate.score }}%
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {{ candidate.created_at.strftime('%d-%m-%Y') if candidate.created_at else '-' }}
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-4">
+                        No candidates found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

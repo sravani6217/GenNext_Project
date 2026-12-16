@@ -1,0 +1,103 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Orders | GenNext{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-2">My Orders</h2>
+
+<p class="text-muted mb-4">
+    View your previous GenNext purchases and order details.
+</p>
+
+<div class="card p-4">
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Order ID</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Order Date</th>
+                    <th>Details</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for order in orders %}
+
+                <tr>
+
+                    <td>#{{ order.id }}</td>
+
+                    <td>
+                        ₹{{ "%.2f"|format(order.total) }}
+                    </td>
+
+                    <td>
+
+                        {% if order.status == 'Placed' %}
+                            <span class="badge bg-success">
+                                {{ order.status }}
+                            </span>
+                        {% else %}
+                            <span class="badge bg-secondary">
+                                {{ order.status }}
+                            </span>
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        {{ order.created_at.strftime('%d-%m-%Y') if order.created_at else '-' }}
+                    </td>
+
+                    <td>
+
+                        <a href="{{ url_for('order_success', order_id=order.id) }}"
+                           class="btn btn-sm btn-outline-primary">
+                            View
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="5"
+                        class="text-center text-muted py-4">
+
+                        You haven't placed any orders yet.
+
+                        <br><br>
+
+                        <a href="{{ url_for('products') }}"
+                           class="btn btn-primary">
+                            Explore Services
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

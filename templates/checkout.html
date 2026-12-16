@@ -1,0 +1,96 @@
+
+{% extends "base.html" %}
+
+{% block title %}Checkout | GenNext{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Checkout</h2>
+
+<div class="row">
+
+    <div class="col-lg-8">
+
+        <div class="card p-4">
+
+            <h4 class="mb-3">Order Summary</h4>
+
+            <div class="table-responsive">
+
+                <table class="table">
+
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in items %}
+
+                        <tr>
+                            <td>{{ item.name }}</td>
+                            <td>₹{{ "%.2f"|format(item.price) }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>
+                                ₹{{ "%.2f"|format(item.price * item.quantity) }}
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-lg-4">
+
+        <div class="card p-4">
+
+            <h4>Payment Summary</h4>
+
+            <hr>
+
+            <div class="d-flex justify-content-between mb-3">
+                <span>Total Amount</span>
+                <strong>₹{{ "%.2f"|format(total) }}</strong>
+            </div>
+
+            <p class="text-muted small">
+                This demo checkout records an order. It does not process an actual payment.
+            </p>
+
+            <form method="POST" action="{{ url_for('checkout') }}">
+
+                <input type="hidden" name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Place Order
+                </button>
+
+            </form>
+
+            <a href="{{ url_for('cart') }}"
+               class="btn btn-outline-secondary w-100 mt-2">
+                Back to Cart
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

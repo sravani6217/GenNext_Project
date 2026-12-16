@@ -1,0 +1,292 @@
+
+{% extends "base.html" %}
+
+{% block title %}GenNext | Smart AI Recruitment{% endblock %}
+
+{% block content %}
+
+<style>
+    .hero {
+        background: linear-gradient(120deg, #111827, #3730a3);
+        color: white;
+        padding: 85px 30px;
+        border-radius: 20px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero h1 {
+        font-size: clamp(32px, 5vw, 55px);
+        font-weight: 800;
+        margin-bottom: 20px;
+        line-height: 1.2;
+    }
+
+    .hero h1 span {
+        color: #a5b4fc;
+    }
+
+    .hero p {
+        color: #c7d2fe;
+        font-size: 17px;
+        line-height: 1.8;
+        max-width: 680px;
+        margin: 0 auto 30px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .hero-btn {
+        display: inline-block;
+        padding: 13px 27px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .primary-btn {
+        background: #6366f1;
+        color: white;
+    }
+
+    .primary-btn:hover {
+        background: #4f46e5;
+        color: white;
+        transform: translateY(-3px);
+    }
+
+    .secondary-btn {
+        background: white;
+        color: #3730a3;
+    }
+
+    .secondary-btn:hover {
+        background: #e0e7ff;
+        color: #3730a3;
+        transform: translateY(-3px);
+    }
+
+    .section-heading {
+        text-align: center;
+        margin: 50px 0 10px;
+        font-size: 30px;
+        color: #1e293b;
+    }
+
+    .section-description {
+        text-align: center;
+        color: #64748b;
+        margin-bottom: 30px;
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(220px, 1fr)
+        );
+        gap: 22px;
+        margin-top: 30px;
+    }
+
+    .feature {
+        background: white;
+        padding: 28px 23px;
+        border-radius: 15px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        border: 1px solid #f1f5f9;
+        transition: 0.3s;
+    }
+
+    .feature:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+    }
+
+    .feature-icon {
+        width: 48px;
+        height: 48px;
+        background: #eef2ff;
+        color: #4338ca;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        font-size: 23px;
+        margin-bottom: 18px;
+    }
+
+    .feature h3 {
+        margin-bottom: 12px;
+        color: #312e81;
+        font-size: 19px;
+    }
+
+    .feature p {
+        color: #64748b;
+        line-height: 1.7;
+        font-size: 14px;
+    }
+
+    .cta {
+        margin-top: 50px;
+        background: #eef2ff;
+        padding: 40px 25px;
+        border-radius: 16px;
+        text-align: center;
+    }
+
+    .cta h2 {
+        color: #312e81;
+        margin-bottom: 12px;
+    }
+
+    .cta p {
+        color: #64748b;
+        margin-bottom: 22px;
+    }
+
+    @media(max-width: 600px) {
+        .hero {
+            padding: 55px 20px;
+        }
+
+        .hero p {
+            font-size: 15px;
+        }
+
+        .section-heading {
+            font-size: 25px;
+        }
+    }
+</style>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <h1>
+        Recruit Smarter with <span>GenNext.</span>
+    </h1>
+
+    <p>
+        An intelligent AI-powered recruitment platform
+        designed to analyze resumes, identify candidate skills,
+        rank applicants, and simplify the entire hiring process.
+    </p>
+
+    <div class="hero-buttons">
+
+        <a href="{{ url_for('register') }}"
+           class="hero-btn primary-btn">
+            Get Started →
+        </a>
+
+        <a href="{{ url_for('login') }}"
+           class="hero-btn secondary-btn">
+            Login
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+
+<h2 class="section-heading">
+    Why Choose GenNext?
+</h2>
+
+<p class="section-description">
+    Everything you need to make recruitment smarter and faster.
+</p>
+
+
+<section class="features">
+
+    <div class="feature">
+
+        <div class="feature-icon">🤖</div>
+
+        <h3>Resume Analysis</h3>
+
+        <p>
+            Extract information from PDF, DOCX and TXT resumes
+            and identify relevant candidate skills automatically.
+        </p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">📊</div>
+
+        <h3>Candidate Ranking</h3>
+
+        <p>
+            Compare candidate profiles using transparent
+            skill-matching scores and identify relevant applicants.
+        </p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">🔍</div>
+
+        <h3>Smart Filtering</h3>
+
+        <p>
+            Filter candidates according to job requirements,
+            skills and matching percentages.
+        </p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">☁️</div>
+
+        <h3>AWS Integration</h3>
+
+        <p>
+            Support cloud notifications through AWS SNS
+            and prepare for scalable cloud-based services.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+
+<section class="cta">
+
+    <h2>Ready to Transform Your Recruitment?</h2>
+
+    <p>
+        Start using GenNext and make your recruitment
+        process more organized and efficient.
+    </p>
+
+    <a href="{{ url_for('register') }}"
+       class="hero-btn primary-btn">
+        Create Your Account →
+    </a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,142 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | GenNext{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-2">
+    Welcome, {{ session.get('user_name', 'User') }}!
+</h2>
+
+<p class="text-muted mb-4">
+    Here's an overview of your recruitment activities.
+</p>
+
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card p-4">
+
+            <h6 class="text-muted">Total Candidates</h6>
+
+            <h2 class="text-primary">{{ total_candidates }}</h2>
+
+            <p class="mb-0">Uploaded resumes</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card p-4">
+
+            <h6 class="text-muted">Shortlisted Candidates</h6>
+
+            <h2 class="text-success">{{ shortlisted }}</h2>
+
+            <p class="mb-0">Matching score 70% or above</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card p-4">
+
+            <h6 class="text-muted">Available Services</h6>
+
+            <h2 class="text-warning">{{ total_products }}</h2>
+
+            <p class="mb-0">Services and packages</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-6">
+        <a href="{{ url_for('upload_resume') }}"
+           class="btn btn-primary w-100 p-3">
+            + Upload New Resume
+        </a>
+    </div>
+
+    <div class="col-md-6">
+        <a href="{{ url_for('candidates') }}"
+           class="btn btn-outline-primary w-100 p-3">
+            View All Candidates
+        </a>
+    </div>
+
+</div>
+
+
+<div class="card p-4">
+
+    <h4 class="mb-3">Recent Candidates</h4>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover">
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Matching Score</th>
+                    <th>Uploaded Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for candidate in recent_candidates %}
+
+                <tr>
+
+                    <td>{{ candidate.name }}</td>
+
+                    <td>{{ candidate.email or 'N/A' }}</td>
+
+                    <td>
+                        <span class="badge bg-primary">
+                            {{ candidate.score }}%
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ candidate.created_at.strftime('%d-%m-%Y') if candidate.created_at else '-' }}
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="4" class="text-center text-muted">
+                        No candidates uploaded yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
